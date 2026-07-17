@@ -1,5 +1,6 @@
 package com.product.application.product_application.service;
 
+import com.product.application.product_application.exception.ResourceNotFoundException;
 import com.product.application.product_application.mapper.ProductMapper;
 import com.product.application.product_application.model.ProductEntity;
 import com.product.application.product_application.model.dto.ProductRequestDto;
@@ -36,7 +37,7 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductResponseDto getProductById(Long id) {
         ProductEntity getProduct = productRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Product not found"));
+                .orElseThrow(()->new ResourceNotFoundException("Product not found with id " + id));
      return productMapper.toResponseDto(getProduct);
 
     }
@@ -44,7 +45,7 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductResponseDto editProduct(Long id, ProductRequestDto productRequestDto) {
         ProductEntity existProduct = productRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Product not found"));
+                .orElseThrow(()->new ResourceNotFoundException("Product not found wit id: " + id));
         ProductEntity newProduct = ProductEntity.builder()
                 .id(existProduct.getId())
                 .name(productRequestDto.name())
@@ -58,7 +59,7 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public void deleteProduct(Long id) {
         ProductEntity deleteProduct = productRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Product not found"));
+                .orElseThrow(()->new ResourceNotFoundException("Product not found with id: " + id));
         productRepository.deleteById(id);
     }
 }
